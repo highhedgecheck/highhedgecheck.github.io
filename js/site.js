@@ -230,11 +230,13 @@ var Site = (function () {
       return { link: link, heading: document.getElementById(link.hash.slice(1)) };
     });
     page.contentsNow = now;
+    page.contentsBar = nav;
   }
 
   // Marks the part of the page being read
   function look() {
     if (!here || !here.contents) return;
+    here.contentsBar.classList.toggle('stuck', here.contentsBar.getBoundingClientRect().top <= 0);
     var line = window.innerHeight * (narrow.matches ? 0.3 : 0.35), current = here.contents[0];
     here.contents.forEach(function (item) { if (item.heading.getBoundingClientRect().top <= line) current = item; });
     if (current === here.current) return;

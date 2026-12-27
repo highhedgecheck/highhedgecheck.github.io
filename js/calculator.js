@@ -352,6 +352,7 @@ Site.ready('#calculator', function () {
       resultBody.append(actions);
     }
     actions.append(again);
+    if (window.Share) actions.append(Share.button());  // the bird, where it doesn't float beside the page
     stale.textContent = '';
     result.hidden = false;
     resultHeading.focus({ preventScroll: true });

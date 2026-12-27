@@ -1,11 +1,11 @@
 /*
   High Hedge Check: the bird that passes the page on.
 
-  A bird waits in the bottom left corner, under the film button. Press it and it offers ways to send the
-  page. When something is sent or copied, the card closes and the bird flies off with the letter. The links are plain links: nothing is
+  A bird waits in the bottom left corner, under the film button. Windows without room beside the page have
+  it in the page instead: beside the answer and in the footer. Press it and it offers ways to send the page. When something is sent or copied, the card closes and the bird flies off with the letter. The links are plain links: nothing is
   loaded from other sites, and nothing is sent until someone chooses to.
 */
-(function () {
+var Share = (function () {
   'use strict';
 
   var SAYS = {
@@ -31,6 +31,7 @@
     x: 'M18.900 1.200h3.700l-8 9.200L24 22.800h-7.400l-5.800-7.500-6.600 7.500H.5l8.600-9.800L0 1.200h7.600l5.200 6.900zM17.600 20.600h2L6.500 3.200H4.300z'
   };
   var box, button, card, note, said, busy;
+  var used;  // the bird that was pressed last: the floating one, or one in the page
 
   function make(tag, attributes) {
     var node = document.createElement(tag);
@@ -49,17 +50,20 @@
   // Off with the letter, over the hedge and home again
   function fly(words) {
     clearTimeout(busy);
+    var bird = used, place = bird.getBoundingClientRect(), floats = bird === button;
     said.textContent = words || '';
-    said.style.left = button.getBoundingClientRect().right + 10 + 'px';  // beside the button, folded or not
-    button.classList.remove('away');
-    void button.offsetWidth;  // so the flight starts again if it's already in the air
-    button.classList.add('away');
-    busy = setTimeout(function () { button.classList.remove('away'); said.textContent = ''; }, 3200);
+    // Beside the floating button, folded or not. Above a bird in the page
+    said.style.left = (floats ? place.right + 10 : place.left) + 'px';
+    said.style.bottom = floats ? '' : Math.max(12, window.innerHeight - place.top + 12) + 'px';
+    document.querySelectorAll('.away').forEach(function (node) { node.classList.remove('away'); });
+    void bird.offsetWidth;  // so the flight starts again if it's already in the air
+    bird.classList.add('away');
+    busy = setTimeout(function () { bird.classList.remove('away'); said.textContent = ''; }, 3200);
   }
 
   function show(yes) {
     card.hidden = !yes;
-    button.setAttribute('aria-expanded', String(yes));
+    used.setAttribute('aria-expanded', String(yes));
     if (!yes) return;
     var p = page(), both = encodeURIComponent(p.text + ' ' + p.url);
     card.querySelector('.to-whatsapp').href = 'https://wa.me/?text=' + both;
@@ -69,10 +73,11 @@
     note.textContent = '';
   }
 
-  function close() { show(false); button.focus({ preventScroll: true }); }
+  function close() { show(false); used.focus({ preventScroll: true }); }
 
   function press() {
-    if (!card.hidden) return show(false);
+    if (!card.hidden) { show(false); if (used === this) return; }
+    used = this;
     // Phones have their own list of places to send things
     if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
       fly();
@@ -92,10 +97,16 @@
     }).catch(function () { note.textContent = 'Copy this link: ' + url; });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    button = make('button', { type: 'button', 'class': 'share-open', 'aria-expanded': 'false', 'aria-controls': 'share-card' },
+  function makeButton(look) {
+    var node = make('button', { type: 'button', 'class': look, 'aria-expanded': 'false', 'aria-controls': 'share-card' },
       make('span', { 'class': 'share-perch' }, drawn(BIRD)), make('span', { 'class': 'share-words' }, 'Tell a neighbour'));
-    button.title = 'Share this page';
+    node.title = 'Share this page';
+    node.addEventListener('click', press);
+    return node;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    used = button = makeButton('share-open');
     note = make('p', { 'class': 'share-note', role: 'status' });
 
     var list = make('ul', {}), first = make('button', { type: 'button' }, icon('copy'), 'Copy link');
@@ -116,10 +127,13 @@
 
     box = make('div', { 'class': 'share', 'data-stays': '' }, card, button, said);
     document.body.append(box);
-    button.addEventListener('click', press);
-    document.addEventListener('click', function (event) { if (!card.hidden && event.composedPath().indexOf(box) < 0) show(false); });
+    // Every page has its own footer, so each one gets its bird when the page is first shown
+    Site.ready('.footer-extras', function () { document.querySelector('.footer-extras').append(makeButton('share-here')); });
+    document.addEventListener('click', function (event) { if (!card.hidden && event.composedPath().indexOf(box) < 0 && event.composedPath().indexOf(used) < 0) show(false); });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && !card.hidden) close();
     });
   });
+
+  return { button: function () { return makeButton('share-here button-quiet'); } };
 })();

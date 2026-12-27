@@ -3,7 +3,8 @@
 
   A button in the bottom left corner opens it. The player is only the picture, with its buttons on top.
   It can be large or small. It becomes small when someone scrolls, clicks the page or follows a link,
-  and it keeps playing on every page. The video loads only when someone asks for it.
+  and it keeps playing on every page. Where there's no room beside the page, the small one is a strip
+  along the bottom, so it never lies over a question. The video loads only when someone asks for it.
 */
 (function () {
   'use strict';
@@ -108,6 +109,7 @@
     var before = panel.getBoundingClientRect();
     panel.classList.toggle('large', large);
     box.classList.toggle('dim', large);
+    document.documentElement.classList.toggle('film-strip', !large);  // the page keeps room for the strip
     dress(buttons.size, large ? 'small' : 'large', large ? 'Make the film small' : 'Make the film large');
     openedAt = window.scrollY;
     wake();
@@ -202,8 +204,11 @@
     video.pause();
     panel.hidden = true;
     box.classList.remove('dim');
+    document.documentElement.classList.remove('film-strip');
     launcher.hidden = false;
-    (opener && opener.isConnected ? opener : launcher).focus({ preventScroll: true });
+    // Back to where they were. The floating button isn't there in small windows
+    var back = [opener, launcher, document.getElementById('main')].filter(function (node) { return node && node.isConnected && node.getClientRects().length; })[0];
+    back.focus({ preventScroll: true });
   }
 
   document.addEventListener('DOMContentLoaded', function () {

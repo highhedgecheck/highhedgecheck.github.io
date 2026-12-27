@@ -330,21 +330,23 @@ details > p + p, details > ul + p { margin-top: .6rem; }
 .contents a[aria-current]::before { background: var(--main); }
 @media (prefers-reduced-motion: no-preference) { .contents a, .contents a::before { transition: color .25s, background .25s, transform .25s; } }
 @media (max-width: 59.99rem) {
-  .contents { margin-bottom: 1.75rem; }
+  .contents { margin-bottom: 1.15rem; }
   .contents ul { position: relative; padding: .5rem 1.15rem; background: var(--paper); border-radius: 18px; box-shadow: var(--shadow); }
   .contents a { min-height: 2.9rem; padding-left: 1.75rem; }
   .contents li:not(:last-child) { position: relative; }
   .contents li:not(:last-child)::after { content: ""; position: absolute; left: .375rem; top: 50%; height: 100%; width: .15rem; background: var(--lawn); }
   .contents a::before { left: 0; z-index: 1; width: .9rem; height: .9rem; box-shadow: 0 0 0 3px var(--paper); }
-  .js .contents { position: sticky; top: .6rem; z-index: 4; max-width: 34rem; margin-inline: auto; }
+  /* The bar stays at the top. Once it does, it's a band across the whole window, so no link shows half under it */
+  .js .contents { position: sticky; top: 0; z-index: 4; margin-inline: calc(-1 * var(--side)); padding: .6rem var(--side); }
+  .js .contents.stuck { background: var(--page); box-shadow: 0 10px 18px -14px rgb(23 36 28 / .45); }
   .js .contents h2 { display: none; }
-  .js .contents-button { display: grid; grid-template-columns: 1fr auto; align-items: center; justify-items: start; gap: 0 1rem; width: 100%; min-height: 3.5rem; padding: .5rem 1.15rem; border: 0; border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: var(--floating); text-align: left; }
+  .js .contents-button { display: grid; max-width: 34rem; margin-inline: auto; grid-template-columns: 1fr auto; align-items: center; justify-items: start; gap: 0 1rem; width: 100%; min-height: 3.5rem; padding: .5rem 1.15rem; border: 0; border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: var(--floating); text-align: left; }
   .js .contents-button:hover { background: var(--picked); }
   .js .contents-button::after { content: ""; grid-area: 1 / 2 / 3 / 3; width: .7rem; height: .7rem; margin: -.3rem .2rem 0 0; border: solid var(--main); border-width: 0 3px 3px 0; transform: rotate(45deg); }
   .js .open .contents-button::after { margin-top: .3rem; transform: rotate(-135deg); }
   .contents-label { font-size: 1rem; font-weight: 400; line-height: 1.2; color: var(--quiet); }
   .contents-now { font-size: 1.125rem; line-height: 1.25; }
-  .js .contents ul { display: none; position: absolute; top: calc(100% + .5rem); left: 0; right: 0; box-shadow: var(--floating); max-height: calc(100vh - 7rem); overflow: auto; }
+  .js .contents ul { display: none; position: absolute; top: 100%; left: 50%; width: min(34rem, 100% - 2 * var(--side)); translate: -50% 0; box-shadow: var(--floating); max-height: calc(100vh - 7rem); overflow: auto; }
   .js .contents.open ul { display: block; }
 }
 @media (min-width: 60rem) {
@@ -480,7 +482,6 @@ tbody th { font-weight: 700; }
 .footer-about p { margin-top: .6rem; max-width: 24rem; }
 .footer-small { padding-block: 1.5rem 2.5rem; border-top: 1px solid rgb(255 255 255 / .22); font-size: 1rem; line-height: 1.5; color: #DCE9DD; }
 .footer-small p + p { margin-top: .8rem; }
-@media (max-width: 77rem) { .site-footer .footer-small { padding-bottom: 9.5rem; } }
 @media (min-width: 22.5rem) { .footer-main { grid-template-columns: 1.25fr 1fr; } .footer-about, .footer-main > :last-child { grid-column: 1 / -1; } }
 @media (min-width: 40rem) { .footer-start { grid-template-columns: 1fr auto; align-items: center; gap: 2.5rem; } }
 @media (min-width: 48rem) { .footer-main { grid-template-columns: 1fr 1fr 1.3fr; } .footer-main > :last-child { grid-column: auto; } }
@@ -555,16 +556,16 @@ p.guide-words { position: absolute; left: 50%; bottom: 1.4rem; translate: -50% 0
 }
 /* Only the round buttons where the words would cover the page. Pointing at one brings its words back */
 .guide-open span { white-space: nowrap; }
-@media (max-width: 74.99rem) {
+@media (max-width: 99.99rem) {
   :is(.guide-open, .share-open):not(:hover, :focus-visible) { padding-right: .4rem; gap: 0; }
-  :is(.guide-open > span, .share-words):not(:hover > *, :focus-visible > *) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :is(.guide-open > span, .share-open > .share-words):not(:hover > *, :focus-visible > *) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 :is(.scrolled, body:has(.contents)) :is(.guide-open, .share-open):not(:hover, :focus-visible) { padding-right: .4rem; gap: 0; }
-:is(.scrolled, body:has(.contents)) :is(.guide-open > span, .share-words):not(:hover > *, :focus-visible > *) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:is(.scrolled, body:has(.contents)) :is(.guide-open > span, .share-open > .share-words):not(:hover > *, :focus-visible > *) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* A touch screen has no pointer to move away, so there the words stay folded */
 @media (hover: none) {
   body :is(.guide-open, .share-open) { padding: .35rem .4rem; gap: 0; }
-  body :is(.guide-open > span, .share-words) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body :is(.guide-open > span, .share-open > .share-words) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* ---------- The bird that passes the page on, under the film button ---------- */
@@ -613,7 +614,46 @@ p.guide-words { position: absolute; left: 50%; bottom: 1.4rem; translate: -50% 0
 @keyframes hop-quick { 50% { transform: translateY(-7px) rotate(-4deg); } }
 @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-1.3); } }
 @keyframes deliver { 0% { transform: none; } 8% { transform: translateY(5px) scaleY(.88); } 24% { transform: translate(110px, -130px) rotate(-16deg); opacity: 1; } 44% { transform: translate(430px, -430px) rotate(-14deg); opacity: 1; } 50% { transform: translate(540px, -520px) rotate(-8deg); opacity: 0; } 56% { transform: translate(420px, -470px) scaleX(-1); opacity: 0; } 62% { transform: translate(340px, -360px) scaleX(-1) rotate(12deg); opacity: 1; } 88% { transform: translate(30px, -34px) scaleX(-1) rotate(8deg); } 94% { transform: translateY(-6px); } 100% { transform: none; } }
+/* In the page the bird goes mostly upwards, so it stays inside a narrow window */
+@keyframes deliver-up { 0% { transform: none; } 8% { transform: translateY(5px) scaleY(.88); } 26% { transform: translate(40px, -150px) rotate(-18deg); opacity: 1; } 44% { transform: translate(110px, -430px) rotate(-20deg); opacity: 1; } 50% { transform: translate(120px, -520px); opacity: 0; } 56% { transform: translate(120px, -470px) scaleX(-1); opacity: 0; } 62% { transform: translate(105px, -340px) scaleX(-1) rotate(14deg); opacity: 1; } 88% { transform: translate(14px, -36px) scaleX(-1) rotate(8deg); } 94% { transform: translateY(-6px); } 100% { transform: none; } }
 @keyframes letter { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+
+/* ---------- Windows with no room beside the page: phones, tablets and small laptops ---------- */
+/* Nothing floats here. The film and the bird are in the page: in the footer, and the bird beside the answer too */
+.share-here, .film-here { position: relative; display: none; align-items: center; gap: .65rem; min-height: 3.25rem; }
+.share-here .share-perch { width: 2.3rem; height: 2.3rem; }
+.footer-hedge .footer-extras .share-here, .actions .share-here { gap: 1.1rem; }
+.actions .share-here { padding-left: .8rem; }
+.actions .share-here:hover { background: var(--picked); border-color: var(--ink); color: var(--ink); }
+.footer-extras { display: none; }
+@media (max-width: 76.99rem) {
+  .guide-open, .share-open { display: none; }
+  .share-here, .film-here { display: inline-flex; }
+  .footer-extras { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: 2.25rem; }
+  .footer-hedge .footer-extras > * { flex: 1 1 14rem; justify-content: center; padding: .35rem 1.2rem; border: 1.5px solid rgb(255 255 255 / .55); border-radius: 12px; background: transparent; color: #FFFFFF; font-size: 1.125rem; font-weight: 700; line-height: 1.2; text-decoration: none; }
+  .footer-hedge .footer-extras > :hover, .footer-hedge .footer-extras > [aria-expanded=true] { border-color: #FFFFFF; background: rgb(255 255 255 / .12); color: #FFFFFF; }
+  .film-here::before { content: ""; flex: none; width: 0; height: 0; border: solid transparent; border-width: .55rem 0 .55rem .9rem; border-left-color: var(--sun); }
+  .share-card { left: 50%; margin-left: calc(min(20rem, 100vw - 2rem) / -2); bottom: max(1rem, env(safe-area-inset-bottom)); max-height: calc(100vh - 2rem); overflow: auto; }
+  .film-strip .share-card { bottom: calc(env(safe-area-inset-bottom) + 5.5rem); }
+  .share-said { max-width: calc(100vw - 3rem); }
+  .away.share-here .bird-all { animation-name: deliver-up !important; }
+
+  /* The small film: a strip along the whole bottom edge. The page ends above it, so everything can be scrolled clear */
+  .film-strip body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  .film-strip { scroll-padding-bottom: 5rem; }
+  .film-strip .guide-panel:not(.large, .full) { left: 0; right: 0; bottom: 0; display: flex; align-items: center; width: 100%; height: calc(4.5rem + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); aspect-ratio: auto; border-radius: 0; box-shadow: 0 -10px 30px -12px rgb(23 36 28 / .55); animation: none; }
+  .film-strip .guide-panel:not(.large, .full)[hidden] { display: none; }
+  .film-strip .guide-panel:not(.large, .full) video { flex: none; order: 1; width: 8rem; height: 4.5rem; cursor: pointer; }
+  .film-strip .guide-panel:not(.large, .full) .guide-middle { position: relative; order: 2; left: auto; top: auto; flex: none; width: 2.75rem; height: 2.75rem; margin: 0 .25rem; background: transparent; opacity: 1; pointer-events: auto; }
+  .film-strip .guide-panel:not(.large, .full) .guide-corner { position: static; order: 4; margin-left: auto; padding-right: .4rem; opacity: 1; pointer-events: auto; }
+  .film-strip .guide-panel:not(.large, .full) .guide-corner > * { background: transparent; pointer-events: auto; }
+  .film-strip .guide-panel:not(.large, .full) .guide-button:hover { background: rgb(255 255 255 / .22); }
+  .film-strip .guide-panel:not(.large, .full) .guide-controls { top: 0; bottom: auto; }
+}
+/* Where there's room in the strip, the words of the film go beside the picture */
+@media (min-width: 40rem) and (max-width: 76.99rem) {
+  .film-strip .guide-panel:not(.large, .full) p.guide-words:not([hidden]) { position: static; order: 3; display: block; flex: 1; width: auto; max-width: none; padding: 0 .5rem; translate: none; background: none; font-size: 1rem; line-height: 1.35; text-align: left; }
+}
 
 /* ---------- Movement: gentle, once, and only for people who haven't switched it off ---------- */
 @media (prefers-reduced-motion: no-preference) {
