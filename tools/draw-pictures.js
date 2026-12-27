@@ -1,7 +1,7 @@
 // Draws the site's hand-drawn pictures into img/. Only needed if a picture changes.
 // It uses three free packages, kept out of the project. In an empty folder, run:
 //   npm install --ignore-scripts roughjs opentype.js @fontsource/shantell-sans@5
-// Then: node tools/draw-pictures.js <that folder>
+// Then: node tools/draw-pictures.js <that folder>, and node tools/animate-heroes.js
 const fs = require('fs');
 const path = require('path');
 const packages = path.join(path.resolve(process.argv[2] || '.'), 'node_modules');

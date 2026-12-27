@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://highhedgecheck.github.io/</loc><lastmod>2026-12-27</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://highhedgecheck.github.io/</loc><lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://highhedgecheck.github.io/video/guide.jpg</video:thumbnail_loc>
+      <video:title>How tall is too tall? Where the high hedge line comes from</video:title>
+      <video:description>A 94-second animated film about the UK government's method for high hedges.</video:description>
+      <video:content_loc>https://highhedgecheck.github.io/video/guide.mp4</video:content_loc>
+      <video:duration>94</video:duration>
+      <video:publication_date>2026-12-27T21:27:09+00:00</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://highhedgecheck.github.io/how-it-works.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://highhedgecheck.github.io/rules.html</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

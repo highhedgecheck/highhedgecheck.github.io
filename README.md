@@ -11,6 +11,8 @@ It asks five questions, gives one answer and shows every source. It is a guide, 
 - 60 checks: 23 official examples and 37 of our own. Run them with `node tools/run-checks.js`, or with the button on the [How it works](https://highhedgecheck.github.io/how-it-works.html#checks) page.
 - A short animated film in `video/`. The drawings, the music and the sound effects are made by the code in `tools/film/`.
 
+The hero pictures are given their movement by `tools/animate-heroes.js`.
+
 To see the site on your own computer, run `node tools/serve.js` and open http://localhost:4174/.
 
 ## Credits

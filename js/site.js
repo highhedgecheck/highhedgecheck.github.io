@@ -104,6 +104,7 @@ var Site = (function () {
       node.remove();
     });
     here = page;
+    document.documentElement.classList.add('moved');  // the header doesn't drop in again
     page.nodes.forEach(function (node) { document.body.insertBefore(node, stays); });
     document.title = page.title;
     page.head.forEach(function (part) { document.querySelector(part[0]).setAttribute(part[1], part[2]); });
@@ -114,7 +115,7 @@ var Site = (function () {
     var main = document.getElementById('main');
     main.focus({ preventScroll: true });
     if (!calm.matches) {
-      ['.page-hero .words', 'main'].forEach(function (selector) {
+      ['main'].forEach(function (selector) {
         document.querySelector(selector).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
       });
     }
@@ -301,6 +302,7 @@ var Site = (function () {
     var waiting = false;
     window.addEventListener('scroll', function () {
       positions[place] = window.scrollY;
+      document.documentElement.classList.toggle('scrolled', window.scrollY > 300);  // the corner buttons fold their words
       if (waiting) return;
       waiting = true;
       requestAnimationFrame(function () { waiting = false; look(); });
