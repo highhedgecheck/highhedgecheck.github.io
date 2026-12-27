@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://formspree.io; base-uri 'none'; form-action 'none'">
 <title>How to Calculate High Hedge Height | High Hedge Check</title>
 <meta name="description" content="How to work out if a hedge is too tall: the UK government's method step by step, 60 checks you can run yourself, real cases and every source linked.">
 <link rel="canonical" href="https://highhedgecheck.github.io/how-it-works.html">
@@ -329,8 +329,10 @@
     <h2 id="contact-heading">Contact MSKWEB</h2>
     <button type="button" class="x button-quiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20"/></svg>Close</button>
   </div>
-  <!-- TO SWITCH ON: put the form service's address in data-endpoint -->
-  <form novalidate data-endpoint="">
+  <form novalidate data-endpoint="https://formspree.io/f/mbgyqwjy">
+    <input type="hidden" name="_subject" value="Message from High Hedge Check">
+    <!-- A trap for spam robots. People never see it, so it stays empty -->
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <div class="pair">
       <div><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required data-error="Enter your name."></div>
       <div><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" required data-error="Enter your email."></div>
@@ -343,7 +345,7 @@
     <div><label for="c-message">Message</label><textarea id="c-message" name="message" required data-error="Write a short message."></textarea></div>
     <button type="submit">Send message</button>
     <p id="contact-status" role="status"></p>
-    <p class="hint">We use these details only to reply. Please leave out your neighbours' names and addresses.</p>
+    <p class="hint">Your message reaches us through <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree<span class="vh"> (opens in a new tab)</span></a>, a form service that keeps a copy. We use your details only to reply. Please leave out your neighbours' names and addresses.</p>
   </form>
 </dialog>
 

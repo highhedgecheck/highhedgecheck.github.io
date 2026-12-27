@@ -1,9 +1,9 @@
 /*
   High Hedge Check: the "Contact MSKWEB" pop-up.
 
-  GitHub Pages can't send email, so the form needs an outside form service.
-  To switch it on, put the service's address in data-endpoint on the form in
-  how-it-works.html. Until then it says plainly that nothing was sent.
+  GitHub Pages can't send email, so messages go through Formspree. Its address is
+  in data-endpoint on the form in how-it-works.html. To use another service, change
+  that address and the connect-src part of the page's Content-Security-Policy.
 */
 (function () {
   'use strict';
