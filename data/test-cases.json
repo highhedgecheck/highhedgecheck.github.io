@@ -1,0 +1,121 @@
+{
+  "about": {
+    "purpose": "Test cases for a UK high hedge height calculator. The method is explained in formula.md.",
+    "checked": "2026-12-27",
+    "units": "metres; areas in square metres; bearings in degrees clockwise from north",
+    "sourceTypes": {
+      "official-guide": "Worked example printed in the government guide",
+      "official-tribunal": "Figures printed in a Northern Ireland Valuation Tribunal decision",
+      "official-council": "Figures printed by a council: a real case (E) or a worked example in its policy (B)",
+      "calculated": "Worked out by us from the guide's rules. Not an official example"
+    },
+    "sources": {
+      "guide": "https://www.gov.uk/government/publications/hedge-height-and-light-loss/hedge-height-and-light-loss",
+      "NIVT 18/19": "https://www.judiciaryni.uk/files/judiciaryni/decisions/COCHRANE%20NIVT%201819%20Decision.pdf",
+      "NIVT 40/24E": "https://www.judiciaryni.uk/files/judiciaryni/2026-06/Cheryl%20Egrikulah.pdf",
+      "NIVT 30/21": "https://www.judiciaryni.uk/files/judiciaryni/decisions/NIVT%203021%20-%20Final%20Decision.pdf",
+      "Bolton policy": "https://www.bolton.gov.uk/downloads/file/680/high-hedges",
+      "Bolsover 2020, hedge one": "https://committees.bolsover.gov.uk/documents/s3422/Hedge%201%20daylight%20sunlight%20calculation.pdf",
+      "Bolsover 2020, hedge two": "https://committees.bolsover.gov.uk/documents/s3423/Hedge%202%20daylight%20sunlight%20calculation.pdf",
+      "Bolsover 2020, hedge three": "https://committees.bolsover.gov.uk/documents/s3424/Hedge%203%20daylight%20sunlight%20calculation.pdf"
+    },
+    "fields": {
+      "garden.depth": "Use for a rectangle with the hedge along the whole boundary",
+      "garden.area + garden.hedgeLength": "Use for every other garden: depth = area / hedge length",
+      "garden.width": "If given, the hedge length counted cannot be more than this",
+      "direction": "Direction faced when looking from the garden to the hedge",
+      "bearing": "Same as direction, in degrees, for directions between the eight points",
+      "setback": "Distance from the boundary to the nearest part of the hedge. Default 0",
+      "hedgeBaseHigherBy": "Positive if the hedge base is higher than the comparison point, negative if lower. Default 0",
+      "window.position": "opposite, side or 45",
+      "window.distance": "Distance to the boundary the hedge stands on. The window setback rule is applied to it",
+      "window.winterSun": "true if the winter sun rule applies",
+      "window.floorHeight": "Height of the room's floor above ground, for upstairs windows only",
+      "expected.garden / expected.windows": "Heights before the 2 m minimum",
+      "expected.final": "Lowest result, raised to 2 m if below",
+      "expected.band": "above = higher than the action hedge height; margin = up to 1 m below it; below = more than 1 m below it; not-high = 2 m or less, so not a high hedge in law"
+    },
+    "tolerance": { "official-guide": 0.005, "official-tribunal": 0.01, "official-council": 0.005,
+      "calculated": 0.005 },
+    "spreadsheetCheck": "On 2026-12-27 the cases were also run through the formulas of the official GOV.UK spreadsheet (version 2, October 2005). All matched except C9 and C10, which it cannot run because it accepts only eight directions.",
+    "notAsTests": [
+      "NIVT 18/19 also quotes the council's first figures: area 74, length 4.8, depth 10.8, height 2.70. 74 / 4.8 is 15.42, so these do not add up. The council corrected them.",
+      "NIVT 17/24 gives an action hedge height of 2 m but not the measurements behind it.",
+      "NIVT 35/15 and NIVT 19/20 print results but not all the measurements behind them. Their results are in the cutting-height table in formula.md.",
+      "Guide section 7 (gaps) and Annex 4 (solar homes) have examples, listed under otherOfficialExamples because they are outside the main method."
+    ]
+  },
+  "cases": [
+    { "id": "G1", "type": "official-guide", "source": "guide, Figure 2", "name": "L-shaped garden: depth only", "garden": { "area": 624, "hedgeLength": 20 }, "expected": { "depth": 31.2 }, "note": "Area is (20 x 36) - (6 x 16)." },
+    { "id": "G2", "type": "official-guide", "source": "guide, 4.3.1, Figure 4", "name": "Hedge set back 2.5 m", "garden": { "depth": 15, "direction": "S", "setback": 2.5 }, "expected": { "garden": 6.25, "final": 6.25 } },
+    { "id": "G3", "type": "official-guide", "source": "guide, 4.3.2, Figure 5", "name": "Sloping garden, hedge base 2 m higher", "garden": { "depth": 9, "direction": "W", "hedgeBaseHigherBy": 2 }, "expected": { "garden": 1.15, "final": 2 } },
+    { "id": "G4", "type": "official-guide", "source": "guide, 5.2", "name": "Hedge opposite window", "windows": [{ "position": "opposite", "distance": 8 }], "expected": { "windows": [5], "final": 5 } },
+    { "id": "G5", "type": "official-guide", "source": "guide, 5.3, Figure 7", "name": "Hedge to one side of window, with length to trim", "currentHeight": 7, "windows": [{ "position": "side", "distance": 2 }], "expected": { "windows": [3], "final": 3, "trimLength": 12 } },
+    { "id": "G6", "type": "official-guide", "source": "guide, 5.3, Figure 8", "name": "Side hedge with winter sun rule", "windows": [{ "position": "side", "distance": 6, "winterSun": true }], "expected": { "windows": [4], "final": 4 } },
+    { "id": "G7", "type": "official-guide", "source": "guide, 5.4, Figure 9", "name": "Hedge at 45 degrees", "windows": [{ "position": "45", "distance": 6 }], "expected": { "windows": [5], "final": 5 } },
+    { "id": "G8", "type": "official-guide", "source": "guide, 5.4", "name": "Hedge at 45 degrees with winter sun rule", "windows": [{ "position": "45", "distance": 10, "winterSun": true }], "expected": { "windows": [6], "final": 6 } },
+    { "id": "G9", "type": "official-guide", "source": "guide, section 6", "name": "Full example: L-shaped garden, bedroom upstairs, dining room below", "currentHeight": 6, "garden": { "area": 75, "hedgeLength": 9, "direction": "S" }, "windows": [{ "position": "opposite", "distance": 5, "floorHeight": 2.7 }, { "position": "opposite", "distance": 11 }], "expected": { "depth": 8.33, "garden": 2.08, "windows": [6.2, 6.5], "final": 2.08, "band": "above" }, "note": "A third window lights a bathroom, so it is ignored. The guide says the council could require 2 m. The band is our label." },
+
+    { "id": "T1", "type": "official-tribunal", "source": "NIVT 18/19, council's corrected figures", "name": "Garden south-west, first-floor window", "garden": { "area": 86.7, "hedgeLength": 4.8, "direction": "SW" }, "windows": [{ "position": "opposite", "distance": 10.8, "floorHeight": 3.3 }], "expected": { "depth": 18.06, "garden": 4.52, "windows": [9.7], "final": 4.52 } },
+    { "id": "T2", "type": "official-tribunal", "source": "NIVT 18/19, tribunal member's figures", "name": "Hedge base 0.47 m higher, glazed kitchen door", "currentHeight": 9.77, "garden": { "area": 88.74, "hedgeLength": 5.2, "direction": "SW", "hedgeBaseHigherBy": 0.47 }, "windows": [{ "position": "opposite", "distance": 11.4, "hedgeBaseHigherBy": 0.47 }], "expected": { "depth": 17.06, "garden": 3.79, "windows": [6.23], "final": 3.79, "band": "above" }, "note": "Full precision gives 3.796. The tribunal printed 3.79. The band is our label." },
+    { "id": "T3", "type": "official-tribunal", "source": "NIVT 40/24E, council's figures", "name": "Garden north-west, window at 45 degrees", "garden": { "area": 92, "hedgeLength": 6.8, "direction": "NW" }, "windows": [{ "position": "45", "distance": 10.9 }], "expected": { "depth": 13.53, "garden": 6.76, "windows": [8.27], "final": 6.76 } },
+    { "id": "T4", "type": "official-tribunal", "source": "NIVT 40/24E, tribunal member's figures", "name": "Same hedge judged south-south-west, window to the side", "garden": { "area": 95.35, "hedgeLength": 5.84, "bearing": 202.5 }, "windows": [{ "position": "side", "distance": 9.22 }], "expected": { "depth": 16.33, "garden": 4.08, "windows": [10.22], "final": 4.08 }, "note": "The tribunal said the difference from T3 was mainly the direction: NW against SSW. The tribunal did not apply the winter sun rule and did not say why. Had it applied, the window result would be 5.61 and the final answer would still be 4.08." },
+    { "id": "T5", "type": "official-tribunal", "source": "NIVT 30/21, council's figures", "name": "Garden south-east, hedge base 0.95 m higher", "currentHeight": 18.35, "garden": { "area": 61.08, "hedgeLength": 3.8, "direction": "SE", "hedgeBaseHigherBy": 0.95 }, "windows": [{ "position": "opposite", "distance": 8.95, "hedgeBaseHigherBy": 0.95 }], "expected": { "depth": 16.07, "garden": 3.87, "windows": [4.53], "final": 3.87, "band": "above" }, "note": "The council missed the setback, so the tribunal corrected it (T6). The band is our label." },
+    { "id": "T6", "type": "official-tribunal", "source": "NIVT 30/21, tribunal member's figures", "name": "Same hedge with its 1.71 m setback included; the window decides", "currentHeight": 18.35, "garden": { "area": 68.1, "hedgeLength": 3.6, "direction": "SE", "setback": 1.71, "hedgeBaseHigherBy": 0.73 }, "windows": [{ "position": "opposite", "distance": 9.2, "setback": 1.71, "floorHeight": 0.16, "hedgeBaseHigherBy": 0.73 }], "expected": { "depth": 18.91, "garden": 6.65, "windows": [5.88], "final": 5.88, "band": "above" }, "note": "The tribunal printed 10.91 m from the window to the hedge itself. We entered 9.20 + 1.71 to fit our fields. This confirms that the setback is added for the garden, but for windows it is only part of the distance. The band is our label." },
+    { "id": "E1", "type": "official-council", "source": "Bolsover 2020, hedge one", "name": "Real case: garden south, short window distance", "currentHeight": 7, "garden": { "area": 91, "hedgeLength": 7.5, "direction": "S", "hedgeBaseHigherBy": 0.35 }, "windows": [{ "position": "opposite", "distance": 3.6, "floorHeight": 0.4, "hedgeBaseHigherBy": 0.35 }], "expected": { "depth": 12.13, "garden": 2.68, "windows": [2.85], "final": 2.68, "band": "above", "trimLength": 12 } },
+    { "id": "E2", "type": "official-council", "source": "Bolsover 2020, hedge two", "name": "Real case: hedge higher than the garden but lower than the window wall", "currentHeight": 7, "garden": { "area": 120, "hedgeLength": 9.5, "direction": "S", "hedgeBaseHigherBy": 0.35 }, "windows": [{ "position": "opposite", "distance": 4.6, "floorHeight": 0.4, "hedgeBaseHigherBy": -0.3 }], "expected": { "depth": 12.63, "garden": 2.81, "windows": [4], "final": 2.81, "band": "above", "trimLength": 12 } },
+    { "id": "E3", "type": "official-council", "source": "Bolsover 2020, hedge three", "name": "Real case: hedge 4 m beyond the boundary and 2.7 m lower", "currentHeight": 12, "garden": { "area": 120, "hedgeLength": 8, "direction": "SW", "setback": 4, "hedgeBaseHigherBy": -2.7 }, "windows": [{ "position": "opposite", "distance": 18, "setback": 4, "floorHeight": 0.35, "hedgeBaseHigherBy": -2.7 }], "expected": { "depth": 15, "garden": 10.45, "windows": [15.05], "final": 10.45, "band": "above", "trimLength": 22 }, "note": "The council printed 22 m from the window to the hedge itself. We entered 18 + 4 to fit our fields." },
+    { "id": "B1", "type": "official-council", "source": "Bolton policy, Part B", "name": "Garden south, 10 m deep, hedge set back 2 m", "garden": { "depth": 10, "direction": "S", "setback": 2 }, "expected": { "garden": 4.5, "final": 4.5 } },
+    { "id": "B2", "type": "official-council", "source": "Bolton policy, Part B", "name": "Garden south, 10 m deep, hedge base 1 m higher", "garden": { "depth": 10, "direction": "S", "hedgeBaseHigherBy": 1 }, "expected": { "garden": 1.5, "final": 2 } },
+
+    { "id": "C1", "type": "calculated", "name": "Direction north", "garden": { "depth": 12, "direction": "N" }, "expected": { "garden": 7.8, "final": 7.8 } },
+    { "id": "C2", "type": "calculated", "name": "Direction north-east", "garden": { "depth": 12, "direction": "NE" }, "expected": { "garden": 6.6, "final": 6.6 } },
+    { "id": "C3", "type": "calculated", "name": "Direction east", "garden": { "depth": 12, "direction": "E" }, "expected": { "garden": 4.8, "final": 4.8 } },
+    { "id": "C4", "type": "calculated", "name": "Direction south-east", "garden": { "depth": 12, "direction": "SE" }, "expected": { "garden": 3.6, "final": 3.6 } },
+    { "id": "C5", "type": "calculated", "name": "Direction south", "garden": { "depth": 12, "direction": "S" }, "expected": { "garden": 3, "final": 3 } },
+    { "id": "C6", "type": "calculated", "name": "Direction south-west", "garden": { "depth": 12, "direction": "SW" }, "expected": { "garden": 3, "final": 3 } },
+    { "id": "C7", "type": "calculated", "name": "Direction west", "garden": { "depth": 12, "direction": "W" }, "expected": { "garden": 4.2, "final": 4.2 } },
+    { "id": "C8", "type": "calculated", "name": "Direction north-west", "garden": { "depth": 12, "direction": "NW" }, "expected": { "garden": 6, "final": 6 } },
+    { "id": "C9", "type": "calculated", "name": "In-between direction, NNE", "garden": { "depth": 10, "bearing": 22.5 }, "expected": { "garden": 6, "final": 6 }, "note": "Straight-line interpolation is our reading: halfway between 0.65 and 0.55." },
+    { "id": "C10", "type": "calculated", "name": "In-between direction across north, NNW", "garden": { "depth": 10, "bearing": 337.5 }, "expected": { "garden": 5.75, "final": 5.75 }, "note": "Halfway between 0.50 and 0.65. Checks that bearings wrap round past 360." },
+
+    { "id": "C11", "type": "calculated", "name": "Garden setback exactly 1 m: not added", "garden": { "depth": 12, "direction": "S", "setback": 1 }, "expected": { "garden": 3, "final": 3 } },
+    { "id": "C12", "type": "calculated", "name": "Garden setback just over 1 m: added in full", "garden": { "depth": 12, "direction": "S", "setback": 1.1 }, "expected": { "garden": 4.1, "final": 4.1 } },
+    { "id": "C13", "type": "calculated", "name": "Window setback 0.9 m: measure to boundary", "windows": [{ "position": "opposite", "distance": 8, "setback": 0.9 }], "expected": { "windows": [5], "final": 5 } },
+    { "id": "C14", "type": "calculated", "name": "Window setback exactly 1 m: measure to hedge", "windows": [{ "position": "opposite", "distance": 8, "setback": 1 }], "expected": { "windows": [5.5], "final": 5.5 } },
+    { "id": "C15", "type": "calculated", "name": "Window setback 4 m: never added twice", "windows": [{ "position": "opposite", "distance": 4, "setback": 4 }], "expected": { "windows": [5], "final": 5 }, "note": "Hedge is 8 m from the window. A rival calculator gives 7." },
+
+    { "id": "C16", "type": "calculated", "name": "Hedge base 1 m lower than garden", "garden": { "depth": 12, "direction": "S", "hedgeBaseHigherBy": -1 }, "expected": { "garden": 4, "final": 4 } },
+    { "id": "C17", "type": "calculated", "name": "Setback and slope together", "garden": { "depth": 12, "direction": "E", "setback": 2, "hedgeBaseHigherBy": 0.5 }, "expected": { "garden": 6.3, "final": 6.3 } },
+    { "id": "C18", "type": "calculated", "name": "Window: hedge base 0.8 m higher", "windows": [{ "position": "opposite", "distance": 6, "hedgeBaseHigherBy": 0.8 }], "expected": { "windows": [3.2], "final": 3.2 } },
+    { "id": "C19", "type": "calculated", "name": "Window: hedge base 0.8 m lower", "windows": [{ "position": "opposite", "distance": 6, "hedgeBaseHigherBy": -0.8 }], "expected": { "windows": [4.8], "final": 4.8 } },
+
+    { "id": "C20", "type": "calculated", "name": "Hedge along half the boundary", "garden": { "area": 120, "hedgeLength": 5, "width": 10, "direction": "S" }, "expected": { "depth": 24, "garden": 6, "final": 6 }, "note": "The same garden with a full-width hedge gives 3 m." },
+    { "id": "C21", "type": "calculated", "name": "Hedge longer than the garden is wide", "garden": { "area": 120, "hedgeLength": 25, "width": 10, "direction": "S" }, "expected": { "depth": 12, "garden": 3, "final": 3 }, "note": "Only 10 m of the hedge counts." },
+    { "id": "C22", "type": "calculated", "name": "Slanting hedge", "garden": { "area": 120, "hedgeLength": 8, "direction": "W" }, "expected": { "depth": 15, "garden": 5.25, "final": 5.25 }, "note": "The hedge itself is 10 m long but spans 8 m of the garden's width. Enter 8." },
+
+    { "id": "C23", "type": "calculated", "name": "Small garden: raised to 2 m", "garden": { "depth": 6, "direction": "S" }, "expected": { "garden": 1.5, "final": 2 } },
+    { "id": "C24", "type": "calculated", "name": "Exactly 2 m", "garden": { "depth": 8, "direction": "S" }, "expected": { "garden": 2, "final": 2 } },
+
+    { "id": "C25", "type": "calculated", "name": "Side window, hedge due south: winter sun rule found from directions", "windows": [{ "position": "side", "distance": 6, "windowFacing": 90, "hedgeBearing": 180 }], "expected": { "windows": [4], "final": 4 } },
+    { "id": "C26", "type": "calculated", "name": "Side window, hedge due north: rule does not apply", "windows": [{ "position": "side", "distance": 6, "windowFacing": 90, "hedgeBearing": 0 }], "expected": { "windows": [7], "final": 7 } },
+    { "id": "C27", "type": "calculated", "name": "Side window facing 30 degrees south of east: rule does not apply", "windows": [{ "position": "side", "distance": 6, "windowFacing": 120, "hedgeBearing": 210 }], "expected": { "windows": [7], "final": 7 }, "note": "The guide says less than 30 degrees." },
+    { "id": "C28", "type": "calculated", "name": "45 degrees, window east, hedge south-east: rule applies", "windows": [{ "position": "45", "distance": 6, "windowFacing": 90, "hedgeBearing": 135 }], "expected": { "windows": [4], "final": 4 } },
+    { "id": "C29", "type": "calculated", "name": "45 degrees, window south-east, hedge south: rule does not apply", "windows": [{ "position": "45", "distance": 10, "windowFacing": 135, "hedgeBearing": 180 }], "expected": { "windows": [7.67], "final": 7.67 } },
+
+    { "id": "C30", "type": "calculated", "name": "First-floor side window", "windows": [{ "position": "side", "distance": 3, "floorHeight": 2.6 }], "expected": { "windows": [6.6], "final": 6.6 } },
+    { "id": "C31", "type": "calculated", "name": "Window lower than garden", "garden": { "depth": 14, "direction": "N" }, "windows": [{ "position": "opposite", "distance": 5 }], "expected": { "garden": 9.1, "windows": [3.5], "final": 3.5 }, "note": "Shows why leaving out windows can give a much higher answer." },
+    { "id": "C32", "type": "calculated", "name": "Two window walls and garden", "garden": { "depth": 10, "direction": "NW" }, "windows": [{ "position": "opposite", "distance": 9 }, { "position": "side", "distance": 2.5 }], "expected": { "garden": 5, "windows": [5.5, 3.5], "final": 3.5 } },
+
+    { "id": "C33", "type": "calculated", "name": "Result band: above", "currentHeight": 4.3, "garden": { "depth": 12, "direction": "W" }, "expected": { "garden": 4.2, "final": 4.2, "band": "above" } },
+    { "id": "C34", "type": "calculated", "name": "Result band: exactly at the height counts as margin", "currentHeight": 4.2, "garden": { "depth": 12, "direction": "W" }, "expected": { "garden": 4.2, "final": 4.2, "band": "margin" } },
+    { "id": "C35", "type": "calculated", "name": "Result band: within the growing margin", "currentHeight": 3.5, "garden": { "depth": 12, "direction": "W" }, "expected": { "garden": 4.2, "final": 4.2, "band": "margin" } },
+    { "id": "C36", "type": "calculated", "name": "Result band: well below", "currentHeight": 3, "garden": { "depth": 12, "direction": "W" }, "expected": { "garden": 4.2, "final": 4.2, "band": "below" } },
+    { "id": "C37", "type": "calculated", "name": "Hedge of 2 m is not a high hedge", "currentHeight": 2, "garden": { "depth": 6, "direction": "S" }, "expected": { "garden": 1.5, "final": 2, "band": "not-high" } }
+  ],
+  "otherOfficialExamples": [
+    { "id": "X1", "type": "official-guide", "source": "guide, section 7", "name": "Gaps in a hedge opposite a window", "rule": "windowCentre + (hedgeHeight - windowCentre) x (1 - gaps)", "input": { "windowCentre": 1.5, "hedgeHeight": 5.5, "gaps": 0.25 }, "expected": 4.5, "note": "The guide says approximately 4.5 m." },
+    { "id": "X2", "type": "official-guide", "source": "guide, section 7", "name": "Gaps of 50%", "rule": "windowCentre + (hedgeHeight - windowCentre) x (1 - gaps)", "input": { "windowCentre": 1.5, "hedgeHeight": 5.5, "gaps": 0.5 }, "expected": 3.5 },
+    { "id": "X3", "type": "official-guide", "source": "guide, Annex 4", "name": "Home designed for solar heating, Manchester", "rule": "windowCentre + distance x tan(70 - latitude)", "input": { "windowCentre": 1.5, "distance": 15, "latitude": 53.5 }, "expected": 5.94 }
+  ]
+}
