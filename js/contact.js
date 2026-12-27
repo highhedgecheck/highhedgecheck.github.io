@@ -13,6 +13,7 @@
   var form = dialog.querySelector('form');
   var status = document.getElementById('contact-status');
   var send = form.querySelector('[type=submit]');
+  var toPrivacy = false;
 
   function show() { if (!dialog.open) dialog.showModal(); }
   function fromAddress() { if (location.hash === '#contact') show(); }
@@ -45,7 +46,21 @@
   window.addEventListener('hashchange', fromAddress);
   dialog.querySelector('.x').addEventListener('click', function () { dialog.close(); });
   dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+  // The privacy link sits under the pop-up, so close it first. What was typed is kept
+  document.getElementById('contact-privacy').addEventListener('click', function (event) {
+    event.preventDefault();
+    toPrivacy = true;
+    dialog.close();
+  });
   dialog.addEventListener('close', function () {
+    if (toPrivacy) {
+      toPrivacy = false;
+      var heading = document.getElementById('privacy');
+      history.pushState(null, '', '#privacy');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ behavior: 'instant' });
+      return;
+    }
     if (location.hash === '#contact') history.replaceState(null, '', location.pathname + '#who');
     open.focus();
   });
@@ -61,7 +76,8 @@
     send.disabled = true;
     status.textContent = 'Sending your message.';
     fetch(form.dataset.endpoint, {
-      method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+      method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+      credentials: 'omit'  // never accept or send cookies
     }).then(function (response) {
       if (!response.ok) throw new Error('Not sent');
       form.reset();

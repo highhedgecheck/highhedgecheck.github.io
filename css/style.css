@@ -82,7 +82,8 @@ dialog::backdrop { background: rgb(23 36 28 / .72); }
 .menu-top { display: flex; align-items: center; justify-content: space-between; padding: .9rem var(--side); border-bottom: 2px solid var(--ink); }
 .menu-top h2 { font-size: 1.5rem; }
 .x { min-height: 2.9rem; padding: .4rem 1rem; }
-.x svg { width: 1rem; }
+.x { flex: none; }
+.x svg { flex: none; width: 1rem; }
 .menu ul { list-style: none; padding: 0; }
 .menu li { margin: 0; border-bottom: 1px solid var(--line); }
 .menu li a { display: block; padding: 1rem var(--side) 1.05rem; color: var(--ink); text-decoration: none; font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
@@ -297,6 +298,7 @@ th, td { text-align: left; vertical-align: top; padding: .7rem .8rem .7rem 0; bo
 th:last-child, td:last-child { padding-right: 0; }
 thead th { border-bottom: 2px solid var(--ink); }
 tbody th { font-weight: 700; }
+@media (max-width: 22rem) { table { font-size: 1rem; } th, td { padding-right: .5rem; hyphens: auto; } }
 .small { display: block; font-size: 1rem; font-weight: 400; color: var(--quiet); }
 .checks { table-layout: fixed; }
 .checks th:first-child { width: 42%; }
