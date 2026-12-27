@@ -10,7 +10,7 @@
 <link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/phone-icon.png">
-<meta name="theme-color" content="#D4EBF7">
+<meta name="theme-color" content="#CBE6F5">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="High Hedge Check">
 <meta property="og:title" content="How to calculate high hedge height">
@@ -23,6 +23,7 @@
 <link rel="preload" href="font/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/site.js"></script>
+<script src="js/guide.js"></script>
 <script src="js/hedge.js" defer></script>
 <script src="js/checks.js" defer></script>
 <script src="js/run-checks.js" defer></script>
@@ -50,7 +51,7 @@
     <img src="img/measuring.svg" alt="" width="420" height="280">
   </div>
 </div>
-<img class="edge" src="img/sky-edge.svg" alt="" width="1920" height="40">
+<div class="ground"></div>
 
 <main id="main" tabindex="-1" class="wrap columns">
   <nav class="contents" aria-label="On this page">
@@ -67,10 +68,11 @@
     </ul>
   </nav>
   <div class="article">
-  <p>The method isn't ours. It comes from <a href="https://www.gov.uk/government/publications/hedge-height-and-light-loss/hedge-height-and-light-loss" target="_blank" rel="noopener">Hedge height and light loss<span class="vh"> (opens in a new tab)</span></a>, written by the Building Research Establishment for the UK government. It was first published in 2004 and revised in 2005. We call it "the guide". You can follow the steps on paper, or <a href="./#check">use the calculator</a>.</p>
+  <p class="card">The method isn't ours. It comes from <a href="https://www.gov.uk/government/publications/hedge-height-and-light-loss/hedge-height-and-light-loss" target="_blank" rel="noopener">Hedge height and light loss<span class="vh"> (opens in a new tab)</span></a>, written by the Building Research Establishment for the UK government. It was first published in 2004 and revised in 2005. We call it "the guide". You can follow the steps on paper, or <a href="./#check">use the calculator</a>.</p>
 
   <h2 id="method">The method, step by step</h2>
 
+  <section class="card">
   <h3>1. Work out the garden</h3>
   <p class="sum">Garden length × direction figure + gap ± slope</p>
   <p><strong>Example:</strong> a garden is 12&nbsp;m long, and you look west when you face the hedge. 12 × 0.35 = 4.2&nbsp;m.</p>
@@ -97,6 +99,9 @@
   </ul>
   </details>
 
+  </section>
+
+  <section class="card">
   <h3>2. Work out each main window</h3>
   <p>Count living rooms, dining rooms, kitchens and bedrooms. Use the distance from the window to the boundary by the hedge.</p>
   <table>
@@ -118,16 +123,32 @@
   </ul>
   </details>
 
+  </section>
+
+  <section class="card">
   <h3>3. Take the lowest</h3>
   <p>The lowest figure is the answer. If it's under 2&nbsp;m, use 2&nbsp;m. Then compare it with the hedge's height today.</p>
+  </section>
 
   
   <h2 id="checks">60 checks you can run yourself</h2>
   <p>We tested the calculator against 60 worked examples: <strong>23 official examples and 37 of our own</strong>. The official ones come from the guide (12), Northern Ireland tribunal decisions (6) and English councils (5). All 60 passed when we last ran them, on <time datetime="2026-12-27">27 December 2026</time>.</p>
-  <p id="run-area" hidden><button type="button" id="run-checks">Run all checks</button></p>
-  <p id="checks-summary" role="status"></p>
-  <ol class="tiles" id="tiles" aria-hidden="true"><!-- tiles:start --><li class="official" data-check="G1">G1</li><li class="official" data-check="G2">G2</li><li class="official" data-check="G3">G3</li><li class="official" data-check="G4">G4</li><li class="official" data-check="G5">G5</li><li class="official" data-check="G6">G6</li><li class="official" data-check="G7">G7</li><li class="official" data-check="G8">G8</li><li class="official" data-check="G9">G9</li><li class="official" data-check="T1">T1</li><li class="official" data-check="T2">T2</li><li class="official" data-check="T3">T3</li><li class="official" data-check="T4">T4</li><li class="official" data-check="T5">T5</li><li class="official" data-check="T6">T6</li><li class="official" data-check="E1">E1</li><li class="official" data-check="E2">E2</li><li class="official" data-check="E3">E3</li><li class="official" data-check="B1">B1</li><li class="official" data-check="B2">B2</li><li class="ours" data-check="C1">C1</li><li class="ours" data-check="C2">C2</li><li class="ours" data-check="C3">C3</li><li class="ours" data-check="C4">C4</li><li class="ours" data-check="C5">C5</li><li class="ours" data-check="C6">C6</li><li class="ours" data-check="C7">C7</li><li class="ours" data-check="C8">C8</li><li class="ours" data-check="C9">C9</li><li class="ours" data-check="C10">C10</li><li class="ours" data-check="C11">C11</li><li class="ours" data-check="C12">C12</li><li class="ours" data-check="C13">C13</li><li class="ours" data-check="C14">C14</li><li class="ours" data-check="C15">C15</li><li class="ours" data-check="C16">C16</li><li class="ours" data-check="C17">C17</li><li class="ours" data-check="C18">C18</li><li class="ours" data-check="C19">C19</li><li class="ours" data-check="C20">C20</li><li class="ours" data-check="C21">C21</li><li class="ours" data-check="C22">C22</li><li class="ours" data-check="C23">C23</li><li class="ours" data-check="C24">C24</li><li class="ours" data-check="C25">C25</li><li class="ours" data-check="C26">C26</li><li class="ours" data-check="C27">C27</li><li class="ours" data-check="C28">C28</li><li class="ours" data-check="C29">C29</li><li class="ours" data-check="C30">C30</li><li class="ours" data-check="C31">C31</li><li class="ours" data-check="C32">C32</li><li class="ours" data-check="C33">C33</li><li class="ours" data-check="C34">C34</li><li class="ours" data-check="C35">C35</li><li class="ours" data-check="C36">C36</li><li class="ours" data-check="C37">C37</li><li class="official" data-check="X1">X1</li><li class="official" data-check="X2">X2</li><li class="official" data-check="X3">X3</li><!-- tiles:end --></ol>
-  <p class="tiles-key" aria-hidden="true"><span class="key key-official">Official example</span><span class="key">Our own</span></p>
+  <section class="card checker">
+    <h3>What is a check?</h3>
+    <p>Each check is a hedge whose right answer is already known. Your browser gives our calculator the same measurements, then compares the two answers. If they match, you can see that the calculator follows the method.</p>
+    <div id="check-now" class="check-now">
+      <p><span class="check-from">For example</span> <strong class="check-title">G4. Hedge opposite window</strong></p>
+      <dl>
+        <div><dt>Right answer</dt><dd><strong class="check-known">5&nbsp;m</strong> <span class="check-known-note">printed in the official document</span></dd></div>
+        <div><dt>Our calculator</dt><dd><strong class="check-got">5&nbsp;m</strong> <span class="check-got-note">from the same measurements</span></dd></div>
+      </dl>
+      <p class="check-verdict">✓ They match</p>
+      <progress id="check-bar" value="0" max="60" aria-hidden="true" hidden></progress>
+    </div>
+    <p id="run-area" hidden><button type="button" id="run-checks">Run all 60 checks now</button></p>
+    <p id="checks-summary" role="status"></p>
+    <div id="tiles" class="tiles" aria-hidden="true"><!-- tiles:start --><div><h4>The government's guide <span>12</span></h4><ul><li data-check="G1">G1</li><li data-check="G2">G2</li><li data-check="G3">G3</li><li data-check="G4">G4</li><li data-check="G5">G5</li><li data-check="G6">G6</li><li data-check="G7">G7</li><li data-check="G8">G8</li><li data-check="G9">G9</li><li data-check="X1">X1</li><li data-check="X2">X2</li><li data-check="X3">X3</li></ul></div><div><h4>Northern Ireland tribunal <span>6</span></h4><ul><li data-check="T1">T1</li><li data-check="T2">T2</li><li data-check="T3">T3</li><li data-check="T4">T4</li><li data-check="T5">T5</li><li data-check="T6">T6</li></ul></div><div><h4>English councils <span>5</span></h4><ul><li data-check="E1">E1</li><li data-check="E2">E2</li><li data-check="E3">E3</li><li data-check="B1">B1</li><li data-check="B2">B2</li></ul></div><div><h4>Worked out by us <span>37</span></h4><ul><li data-check="C1">C1</li><li data-check="C2">C2</li><li data-check="C3">C3</li><li data-check="C4">C4</li><li data-check="C5">C5</li><li data-check="C6">C6</li><li data-check="C7">C7</li><li data-check="C8">C8</li><li data-check="C9">C9</li><li data-check="C10">C10</li><li data-check="C11">C11</li><li data-check="C12">C12</li><li data-check="C13">C13</li><li data-check="C14">C14</li><li data-check="C15">C15</li><li data-check="C16">C16</li><li data-check="C17">C17</li><li data-check="C18">C18</li><li data-check="C19">C19</li><li data-check="C20">C20</li><li data-check="C21">C21</li><li data-check="C22">C22</li><li data-check="C23">C23</li><li data-check="C24">C24</li><li data-check="C25">C25</li><li data-check="C26">C26</li><li data-check="C27">C27</li><li data-check="C28">C28</li><li data-check="C29">C29</li><li data-check="C30">C30</li><li data-check="C31">C31</li><li data-check="C32">C32</li><li data-check="C33">C33</li><li data-check="C34">C34</li><li data-check="C35">C35</li><li data-check="C36">C36</li><li data-check="C37">C37</li></ul></div><!-- tiles:end --></div>
+  </section>
   <details class="fold">
     <summary>See the 23 official examples</summary>
     <table class="checks">
@@ -250,6 +271,7 @@
   <p>The formula doesn't always predict the order. Many orders stay close to it. Some allow a taller hedge, for example because a harder cut could kill the plants.</p>
   <p>Small mistakes matter too. In case NIVT 40/24E, the council judged the direction as north-west and the tribunal's member as south-south-west. That was the main reason the figure fell from 6.76&nbsp;m to 4.08&nbsp;m.</p>
   
+    <div class="card">
     <table>
     <caption>Height from the formula, and what was ordered</caption>
     <thead><tr><th scope="col">Case</th><th scope="col">Formula</th><th scope="col">Ordered</th></tr></thead>
@@ -267,9 +289,11 @@
     </tbody>
   </table>
     <p>NIVT means Northern Ireland Valuation Tribunal.</p>
+    </div>
 
   <h2 id="limits">What this tool can't tell you</h2>
   <p>Only the council can weigh privacy, wildlife, protected trees, the look of the area and whether the hedge would survive a cut. The guide is advice, not law, and a council can reach a different answer.</p>
+  <section class="card">
   <h3>Situations the method doesn't settle</h3>
     <ul>
     <li><strong>Hedges on more than one side.</strong> Check each one separately. A lower height may be right for all of them.</li>
@@ -280,6 +304,8 @@
     <li><strong>Solar panels,</strong> or a home designed for solar heating. A lower height may be needed.</li>
     <li><strong>Windows at other angles.</strong> The guide covers straight ahead, to one side, and 45°. Choosing the nearest is our suggestion, not a rule.</li>
   </ul>
+  </section>
+  <section class="card">
   <h3>Weak spots in our own proof</h3>
     <ul>
     <li>No official example uses a hedge to the north, north-east or east. Those three figures come straight from the guide's table and match the government's spreadsheet, but no real case confirms them.</li>
@@ -287,9 +313,11 @@
     <li>We found no Welsh Government instruction to use this method, though it's under the same Act as England and some Welsh councils point residents to the guide.</li>
     <li>No lawyer has checked this site.</li>
   </ul>
+  </section>
 
   <h2 id="sources">Every source</h2>
   <p>We checked every source on 27 December 2026. Links can break after that.</p>
+  <div class="card">
   <h3>The method</h3>
     <ul>
     <li><a href="https://www.gov.uk/government/publications/hedge-height-and-light-loss/hedge-height-and-light-loss" target="_blank" rel="noopener">Hedge height and light loss, web version<span class="vh"> (opens in a new tab)</span></a>: the whole method, 12 examples and measuring tips</li>
@@ -312,12 +340,13 @@
     <li><a href="https://www.gov.scot/publications/high-hedges-scotland-act-2013-revised-guidance-local-authorities-2019/" target="_blank" rel="noopener">Scottish Government guidance for councils, 2019<span class="vh"> (opens in a new tab)</span></a>: councils there may choose their own method</li>
     <li><a href="https://www.gov.scot/binaries/content/documents/govscot/publications/advice-and-guidance/2018/05/planning-appeals-reporters-guidance/documents/note-19---high-hedge-appeals/note-19---high-hedge-appeals/govscot%3Adocument/Note%2B19%2B-%2BHigh%2BHedge%2BNotice%2Bappeals.pdf" target="_blank" rel="noopener">Scottish appeals note 19, 2018<span class="vh"> (opens in a new tab)</span></a> (PDF): many councils use this one</li>
   </ul>
+  </div>
 
-  <section class="maker" aria-labelledby="who">
+  <section class="card maker" aria-labelledby="who">
     <h2 id="who">Who made this</h2>
     <p>High Hedge Check was made by <a href="https://mskweb.org" target="_blank" rel="noopener">MSKWEB<span class="vh"> (opens in a new tab)</span></a>, a web developer, designer and website strategist, as a free portfolio piece. It has no adverts and nothing to buy.</p>
     <p><strong>Why:</strong> the government's method is sound, but it comes as a long document and a spreadsheet. We wanted a version that works well on a phone and shows its sources.</p>
-    <p><strong>How:</strong> Claude, an AI assistant made by Anthropic, helped with the research, the code and the text. That's one reason the 60 checks are here: you don't have to take our word for it, or the AI's.</p>
+    <p><strong>How:</strong> Claude, an AI assistant made by Anthropic, helped with the research, the code, the text and the film. A computer speaks in the film. That's one reason the 60 checks are here: you don't have to take our word for it, or the AI's.</p>
     <div id="contact-area" hidden>
       <button type="button" id="open-contact" aria-haspopup="dialog">Contact MSKWEB</button>
     </div>
@@ -326,7 +355,7 @@
   <h2 id="privacy" tabindex="-1">Your privacy</h2>
   <p><strong>The calculator:</strong> your answers stay on your device. They're never sent to us or to anyone else.</p>
   <p><strong>The contact form:</strong> if you send us a message, this is what happens to it.</p>
-  <ul>
+  <ul class="card plain">
     <li><strong>What we get:</strong> your name, email address, reason and message. We also get your country and your work, if you add them.</li>
     <li><strong>Who gets it, and why:</strong> MSKWEB, only to reply to you.</li>
     <li><strong>How it reaches us:</strong> through Formspree, a form service that works from the United States. It stores your message and emails it to us. It may also record technical details, such as your IP address and browser type. See <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree's privacy policy<span class="vh"> (opens in a new tab)</span></a>.</li>
@@ -362,32 +391,52 @@
   </form>
 </dialog>
 
-<img class="divider fence" src="img/fence.svg" alt="" width="1920" height="172">
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-main">
-      <div>
-        <a class="brand" href="./"><img src="img/logo.svg" alt="" width="40" height="40"> High Hedge Check</a>
-        <p>This is a guide, not legal advice. It uses the government's published method, but it is not an official tool and is not approved by the government or any council. Your council makes the decision. It also looks at things this tool can't, such as privacy and whether the hedge would survive being cut. Check with your council before you act or pay a fee.</p>
+  <div class="fence" aria-hidden="true"><img src="img/cat-and-bird.svg" alt="" width="420" height="170" loading="lazy"></div>
+  <div class="footer-hedge">
+    <div class="wrap">
+      <div class="footer-start">
+        <div>
+          <h2>Start with a quick check, then a friendly chat</h2>
+          <p>Five questions, one answer, and every source shown.</p>
+        </div>
+        <a class="button" href="./#check">Check a hedge</a>
       </div>
-      <nav aria-label="Pages">
-        <h2>Pages</h2>
-        <ul>
-          <li><a href="./">High hedge calculator</a></li>
-          <li><a href="how-it-works.html">How it works and sources</a></li>
-          <li><a href="rules.html">Hedge height rules</a></li>
-        </ul>
-      </nav>
-      <div>
-        <h2>Made by MSKWEB</h2>
-        <ul>
-          <li><a href="https://mskweb.org" target="_blank" rel="noopener">mskweb.org<span class="vh"> (opens in a new tab)</span></a></li>
-          <li><a href="how-it-works.html#contact">Contact, or report a mistake</a></li>
-          <li><a href="how-it-works.html#privacy">Privacy</a>: no cookies, no tracking</li>
-        </ul>
+      <div class="footer-main">
+        <div class="footer-about">
+          <a class="brand" href="./"><img src="img/logo.svg" alt="" width="40" height="40"> High Hedge Check</a>
+          <p>Free, with no sign-up. What you type stays on your device.</p>
+        </div>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="./">High hedge calculator</a></li>
+            <li><a href="how-it-works.html">How it works and sources</a></li>
+            <li><a href="rules.html">Hedge height rules</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Help">
+          <h2>Help</h2>
+          <ul>
+            <li><a href="rules.html#before">Before you complain</a></li>
+            <li><a href="rules.html#cost">What it costs</a></li>
+            <li><a href="rules.html#owner">If it's your hedge</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Made by MSKWEB</h2>
+          <ul>
+            <li><a href="https://mskweb.org" target="_blank" rel="noopener">mskweb.org<span class="vh"> (opens in a new tab)</span></a></li>
+            <li><a href="how-it-works.html#contact">Contact, or report a mistake</a></li>
+            <li><a href="how-it-works.html#privacy">Privacy</a>: no cookies, no tracking</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-small">
+        <p>This is a guide, not legal advice. It uses the government's published method, but it is not an official tool and is not approved by the government or any council. Your council makes the decision. It also looks at things this tool can't, such as privacy and whether the hedge would survive being cut. Check with your council before you act or pay a fee.</p>
+        <p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0<span class="vh"> (opens in a new tab)</span></a>. Based on "<a href="https://www.gov.uk/government/publications/hedge-height-and-light-loss/hedge-height-and-light-loss" target="_blank" rel="noopener">Hedge height and light loss<span class="vh"> (opens in a new tab)</span></a>" (Crown copyright 2004), published on GOV.UK.</p>
       </div>
     </div>
-    <p class="footer-small">Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0<span class="vh"> (opens in a new tab)</span></a>. Based on "<a href="https://www.gov.uk/government/publications/hedge-height-and-light-loss/hedge-height-and-light-loss" target="_blank" rel="noopener">Hedge height and light loss<span class="vh"> (opens in a new tab)</span></a>" (Crown copyright 2004), published on GOV.UK.</p>
   </div>
 </footer>
 <dialog id="menu" class="menu" aria-labelledby="menu-heading">

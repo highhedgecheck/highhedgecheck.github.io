@@ -4,7 +4,7 @@
   Reads the answers, asks hedge.js for the sums, and shows the result in words.
   Nothing typed here is stored or sent anywhere.
 */
-(function () {
+Site.ready('#calculator', function () {
   'use strict';
 
   var form = document.getElementById('calculator');
@@ -39,13 +39,6 @@
     return node;
   }
 
-  function drawn(tag, attributes, text) {
-    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    Object.keys(attributes).forEach(function (key) { node.setAttribute(key, attributes[key]); });
-    if (text) node.textContent = text;
-    return node;
-  }
-
   // Understands "3.5", "3,5", "3.5 m" and "1,200". Returns NaN for anything else.
   function readNumber(text) {
     var clean = text.trim().toLowerCase().replace(/\s*(m|m2|m²|metres?|meters?|square metres?)$/, '');
@@ -65,103 +58,18 @@
 
   function both(value) { return metres(value) + ' (' + feet(value) + ')'; }
 
-  /* ---------- The drawing: house, garden, hedge and sun. Heights are to scale ---------- */
-
-  var drawings = 0;
-
-  function drawGarden(svg, view) {
-    var GROUND = 268, LEFT = 352, WIDTH = 88;
-    var height = view.height, answer = view.answer;
-    var scale = 212 / Math.max(height || 0, answer || 0, 7.6);
-    var id = 'garden-' + (drawings += 1);
-    function y(metresUp) { return GROUND - metresUp * scale; }
-    function box(cls, x, top, width, tall, more) {
-      var shape = { 'class': cls, x: x, y: top, width: width, height: tall };
-      Object.keys(more || {}).forEach(function (key) { shape[key] = more[key]; });
-      return drawn('rect', shape);
-    }
-    svg.textContent = '';
-
-    // In the UK the sun is never in the north, so a hedge to the north has the sun behind the house
-    var sunBehindHouse = /^N/.test(view.direction || '');
-    svg.append(drawn('circle', { 'class': 'sun', cx: sunBehindHouse ? 128 : 420, cy: 78, r: 40 }));
-
-    // A house 7.5 m tall to the ridge
-    var wide = 6.4 * scale, x = 22, unit = wide / 100;
-    svg.append(
-      box('roof', x + 72 * unit, y(7.6), 13 * unit, 2 * scale),
-      drawn('path', { 'class': 'roof', d: 'M' + (x - 7 * unit) + ' ' + y(5) + 'L' + (x + wide / 2) + ' ' + y(7.5) + 'L' + (x + 107 * unit) + ' ' + y(5) + 'z' }),
-      box('wall', x, y(5), wide, 5 * scale),
-      box('pane', x + 13 * unit, y(4.3), 24 * unit, 1.3 * scale),
-      box('pane', x + 63 * unit, y(4.3), 24 * unit, 1.3 * scale),
-      box('pane', x + 13 * unit, y(2), 24 * unit, 1.3 * scale),
-      box('door', x + 66 * unit, y(2.1), 18 * unit, 2.1 * scale)
-    );
-    var houseEnd = x + wide;
-    svg.append(box('ground', -6, GROUND, 492, 80));
-
-    if (height) {
-      var top = y(height), third = WIDTH / 3, rise = Math.min(13, (GROUND - top) / 3);
-      var shape = 'M' + LEFT + ' ' + GROUND + 'V' + (top + rise);
-      for (var i = 0; i < 3; i++) shape += 'a' + third / 2 + ' ' + rise + ' 0 0 1 ' + third + ' 0';
-      shape += 'V' + GROUND + 'z';
-      svg.append(drawn('path', { 'class': 'leafy', d: shape }));
-
-      var marks = '';
-      for (var row = 0, my = top + rise + 10; my < GROUND - 6; my += 15, row++) {
-        for (var mx = LEFT + 9 + (row % 2) * 10; mx < LEFT + WIDTH - 10; mx += 20) marks += 'M' + mx + ' ' + my + ((row + mx) % 3 ? 'q1-6 7-7q-1 6-7 7z' : 'q-1-6-7-7q1 6 7 7z');
-      }
-      if (marks) svg.append(drawn('path', { 'class': 'texture', d: marks }));
-
-      // The part above the line gets stripes as well as a colour
-      if (answer && height > answer) {
-        var above = drawn('clipPath', { id: id + '-above' });
-        above.append(drawn('rect', { x: LEFT - 3, y: 0, width: WIDTH + 6, height: y(answer) }));
-        var inside = drawn('clipPath', { id: id + '-hedge' });
-        inside.append(drawn('path', { d: shape }));
-        var over = drawn('g', { 'clip-path': 'url(#' + id + '-above)' });
-        var stripes = '';
-        for (var sx = LEFT - 270; sx < LEFT + WIDTH; sx += 13) stripes += 'M' + sx + ' 270l270-270';
-        var hatch = drawn('g', { 'clip-path': 'url(#' + id + '-hedge)' });
-        hatch.append(drawn('path', { 'class': 'hatch', d: stripes }));
-        over.append(drawn('path', { 'class': 'over', d: shape }), hatch);
-        svg.append(above, inside, over);
-      }
-    }
-
-    // A person 1.7 m tall
-    var tall = 1.7 * scale, px = Math.max(houseEnd + 45, 296);
-    svg.append(
-      drawn('circle', { 'class': 'person', cx: px, cy: GROUND - tall * 0.89, r: tall * 0.11 }),
-      box('person', px - tall * 0.14, GROUND - tall * 0.74, tall * 0.28, tall * 0.74, { rx: tall * 0.13 })
-    );
-
-    if (view.length) {
-      var from = houseEnd + 4, to = LEFT - 4;
-      svg.append(
-        drawn('path', { 'class': 'measure', d: 'M' + from + ' 284H' + to + 'M' + from + ' 279v10M' + to + ' 279v10' }),
-        drawn('text', { x: (from + to) / 2, y: 308, 'text-anchor': 'middle' }, metres(view.length) + ' garden')
-      );
-    }
-
-    if (answer) {
-      var line = y(answer), tag = metres(answer), tagWidth = tag.length * 8.6 + 18;
-      svg.append(
-        drawn('path', { 'class': 'limit', d: 'M' + (houseEnd + 12) + ' ' + line + 'H472' }),
-        box('tag', houseEnd + 12, line - 14, tagWidth, 28, { rx: 5 }),
-        drawn('text', { 'class': 'tag-text', x: houseEnd + 12 + tagWidth / 2, y: line + 5.5, 'text-anchor': 'middle' }, tag)
-      );
-    }
-    if (height) {
-      var label = metres(height), labelWidth = label.length * 8.6 + 14;
-      svg.append(
-        box('label', LEFT + WIDTH / 2 - labelWidth / 2, y(height) - 32, labelWidth, 24, { rx: 5 }),
-        drawn('text', { x: LEFT + WIDTH / 2, y: y(height) - 14.5, 'text-anchor': 'middle' }, label)
-      );
-    }
-  }
-
   /* ---------- Showing and hiding parts of the form ---------- */
+
+  // Numbers fill in as the questions are answered
+  function updateNumbers() {
+    var odd = byId('odd').checked;
+    function filled(id) { return readNumber(byId(id).value) > 0; }
+    form.querySelectorAll('.question').forEach(function (question) {
+      var input = question.querySelector('input');
+      question.classList.toggle('answered', input.type === 'radio' ? !!picked(input.name)
+        : input.id === 'depth' && odd ? filled('area') && filled('length') : filled(input.id));
+    });
+  }
 
   // Feet beside the height, and both drawings
   function updatePicture() {
@@ -172,10 +80,13 @@
     var view = {
       height: ok ? height : 0,
       direction: picked('direction'),
+      plants: picked('plants'),
       length: !byId('odd').checked && length > 0 && length <= 500 ? length : 0
     };
-    drawGarden(byId('height-picture'), view);
-    drawGarden(byId('side-picture'), view);
+    if (view.height) view.heightText = metres(height);
+    if (view.length) view.lengthText = metres(length);
+    Garden.draw(byId('height-picture'), view);
+    Garden.draw(byId('side-picture'), view);
   }
 
   function updateDirection() {
@@ -259,6 +170,7 @@
   }
 
   function updateAll() {
+    updateNumbers();
     updatePicture();
     updateDirection();
     updateGarden();
@@ -531,9 +443,13 @@
       words[2] = 'At ' + both(height) + ', it\'s only just above that height.';
     }
 
-    var picture = drawn('svg', { viewBox: '0 0 480 330', 'aria-hidden': 'true', focusable: 'false' });
-    drawGarden(picture, {
-      height: height, answer: answer.final, direction: input.garden.direction, length: input.garden.depth
+    var picture = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    picture.setAttribute('aria-hidden', 'true');
+    picture.setAttribute('focusable', 'false');
+    Garden.draw(picture, {
+      height: height, heightText: metres(height), answer: answer.final, answerText: metres(answer.final),
+      direction: input.garden.direction,
+      length: input.garden.depth, lengthText: input.garden.depth ? metres(input.garden.depth) : ''
     });
 
     var says = make('div', {},
@@ -622,4 +538,4 @@
   byId('add-window').addEventListener('click', addWindow);
   updateAll();
   byId('submit').disabled = false;
-})();
+});

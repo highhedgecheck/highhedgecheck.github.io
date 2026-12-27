@@ -85,23 +85,14 @@ const rays = (x, y, a, b, from, to, n) => Array.from({ length: n }, (_, i) => { 
   g += cut(190, 0, 200, LIMIT, `<path d="${tidy(d)}" fill="${C.pink}"/>` + scribble(d, C.red, 13, 3) + shape(d, null, { stroke: C.red }));
   g += `<path d="M176 ${LIMIT}C230 ${LIMIT - 4} 300 ${LIMIT + 4} 398 ${LIMIT - 1}" fill="none" stroke="${C.ink}" stroke-width="4.500" stroke-dasharray="13 10"/>`;
   g += person(112, G + 2, 1, { jumper: C.sun, hair: C.brown, glum: true, arms: [[[-15, 92], [-30, 74], [-16, 62]], [[15, 92], [34, 104], [23, 128]]] });
-  g += line(`M30 ${G}Q200 ${G - 5} 400 ${G}`, C.ink, 3.4);
+  seed++;  // the page draws the ground, in lawn-edge.svg. This keeps the later pictures the same
   save('hero.svg', svg(420, 280, g));
 }
 
-/* ---------- Garden fence with a cat, above the footer ---------- */
-{
-  const W = 1920, B = 150; let g = shape(box(-10, 78, W + 20, 13), C.paper, { off: 0, line: 2.6 }) + shape(box(-10, 118, W + 20, 13), C.paper, { off: 0, line: 2.6 });
-  for (let x = 4; x < W; x += 44) { const t = 58 + (rnd() - .5) * 7, l = (rnd() - .5) * 4; g += shape(`M${x} ${B + 6}L${x + l} ${t + 14}L${x + 14 + l} ${t}L${x + 28 + l} ${t + 14}L${x + 28} ${B + 6}z`, C.paper, { off: 0, line: 2.6 }); }
-  // the cat sits near the middle, so phones show it too
-  const k = 1010;
-  g += `<path fill="${C.ink}" d="M${k} 62c-6-22 2-34 10-39l-2-19 11 9q7-2 14 0l11-9-1 20c6 8 4 17-1 22 9 5 10 12 9 17z"/><path fill="none" stroke="${C.ink}" stroke-width="7" d="M${k + 46} 58c16 4 13 26 6 34s-6 18 5 20"/>`;
-  g += `<path fill="${C.sun}" d="M${k + 17} 24a3.200 3.200 0 1 0 .1 0zM${k + 30} 24a3.200 3.200 0 1 0 .1 0z"/>`;
-  // a small bird, keeping its distance
-  g += shape(`M${k + 146} 50l16 4q3-13 15-13 3-9 11-8 8 2 7 10l9 3-9 3q-2 13-17 13-14 0-18-9z`, C.brick, { off: 0, line: 2.4, rough: .5 }) + `<path fill="${C.ink}" d="M${k + 187} 37a2.200 2.200 0 1 0 .1 0z"/>` + line(`M${k + 176} 62v6M${k + 183} 62v6`, C.ink, 2);
-  g += `<path fill="${C.lawn}" d="M0 ${B}${Array.from({ length: 96 }, (_, i) => `L${i * 20 + 7} ${(B - 8 - rnd() * 10).toFixed(1)}L${i * 20 + 10} ${B}L${i * 20 + 14} ${(B - 5 - rnd() * 6).toFixed(1)}L${i * 20 + 20} ${B}`).join('')}V${B + 30}H0z"/><path fill="${C.lawn}" d="${box(0, B - 1, W, 40)}"/>`;
-  save('fence.svg', svg(W, 172, g, ' preserveAspectRatio="xMidYMax slice"'));
-}
+// The fence, the cat and the bird come from tools/draw-garden.js. An older fence was drawn here,
+// so skip the same random numbers. This keeps the later pictures the same
+seed += 48;
+for (let i = 0; i < 280; i++) rnd();
 
 /* ---------- Page 2: measuring. Page 3: neighbours talking ---------- */
 {
@@ -110,7 +101,7 @@ const rays = (x, y, a, b, from, to, n) => Array.from({ length: n }, (_, i) => { 
   g += shape(box(212, 46, 22, G - 46), C.sun, { off: 2 }) + line(Array.from({ length: 10 }, (_, i) => `M212 ${66 + i * 20}h${i % 2 ? 8 : 13}`).join(''), C.ink, 2.4);
   g += person(130, G + 2, 1, { jumper: C.blue, hair: C.ink, arms: [[[-15, 92], [-26, 70], [-2, 66]], [[15, 92], [44, 98], [76, 104]]] });
   g += shape(box(110, G - 86, 32, 40), C.paper, { off: 0, line: 2.6 }) + line(`M116 ${G - 74}h20M116 ${G - 66}h14M116 ${G - 58}h18`, C.ink, 2);
-  g += line(`M30 ${G}Q200 ${G - 5} 400 ${G}`, C.ink, 3.4);
+  seed++;
   save('measuring.svg', svg(420, 280, g));
 }
 {
@@ -155,5 +146,4 @@ answer('scene-fine.svg', 144, 72, '#0F5E82', false);
   save('tally.svg', svg(560, 176, g));
 }
 
-/* ---------- The sky's edge under the page 2 and 3 headings ---------- */
-save('sky-edge.svg', svg(1920, 40, `<path fill="${C.sky}" d="M0 0H1920V22C1780 36 1660 14 1500 24S1240 40 1080 26 820 14 650 28 400 38 250 22 80 18 0 26z"/>`, ' preserveAspectRatio="none"'));
+// The ground, clouds, grass, house, person, fence and 2 m pictures come from tools/draw-garden.js

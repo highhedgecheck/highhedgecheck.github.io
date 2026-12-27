@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://formspree.io; base-uri 'none'; form-action 'none'">
 <title>High Hedge Calculator UK | High Hedge Check</title>
 <meta name="description" content="Free UK high hedge calculator. Answer five questions to see if a hedge is too tall by the government's published method. No sign-up, sources shown.">
 <meta name="google-site-verification" content="4apQFR3bJEn-fPBVtm1R50YnN9pCMqmzox3I_eNoV0Y">
@@ -11,7 +11,7 @@
 <link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/phone-icon.png">
-<meta name="theme-color" content="#D4EBF7">
+<meta name="theme-color" content="#CBE6F5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="High Hedge Check">
 <meta property="og:title" content="Is the hedge too tall? Free UK high hedge calculator">
@@ -24,7 +24,9 @@
 <link rel="preload" href="font/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/site.js"></script>
+<script src="js/guide.js"></script>
 <script src="js/hedge.js" defer></script>
+<script src="js/garden.js" defer></script>
 <script src="js/calculator.js" defer></script>
 </head>
 <body>
@@ -50,20 +52,20 @@
     <img src="img/hero.svg" alt="" width="420" height="280">
   </div>
 </div>
-<img class="edge" src="img/sky-edge.svg" alt="" width="1920" height="40">
+<div class="ground"></div>
 
 <main id="main" tabindex="-1">
   <section class="wrap tool" id="check" aria-labelledby="check-heading">
     <div class="tool-head">
       <h2 id="check-heading">Is the hedge too tall?</h2>
-      <p>For your neighbour's hedge, or your own. Free, with no sign-up.</p>
+      <p>For your neighbour's hedge, or your own. Free, with no sign-up. <a href="video/guide.mp4" data-guide>Watch the short film</a></p>
     </div>
     <noscript><p class="note">The calculator needs JavaScript, which is switched off in your browser. You can still read <a href="how-it-works.html">how to work it out yourself</a>.</p></noscript>
     <div class="tool-grid">
   <form id="calculator" class="sheet" novalidate autocomplete="off">
 
     <fieldset id="q-nation" class="question">
-      <legend>1. Where is the hedge?</legend>
+      <legend><span class="num">1<span class="vh">.</span></span> Where is the hedge?</legend>
       <div class="choices choices-wide">
         <label class="choice"><input type="radio" name="nation" value="england"> England</label>
         <label class="choice"><input type="radio" name="nation" value="wales"> Wales</label>
@@ -73,7 +75,7 @@
     </fieldset>
 
     <fieldset id="q-plants" class="question" aria-describedby="plants-hint">
-      <legend>2. Is it two or more plants in a line, mostly evergreen?</legend>
+      <legend><span class="num">2<span class="vh">.</span></span> Is it two or more plants in a line, mostly evergreen?</legend>
       <p class="hint" id="plants-hint">Evergreen plants stay green through winter, like leylandii, laurel or holly. Semi-evergreen counts too.</p>
       <div class="choices choices-plants">
         <label class="choice"><input type="radio" name="plants" value="hedge"> <span>Yes, mostly evergreen</span> <img src="img/plant-hedge.svg" alt="" width="120" height="82"></label>
@@ -83,12 +85,12 @@
     </fieldset>
 
     <div class="question">
-      <label class="q" for="height">3. How tall is the hedge now?</label>
+      <label class="q" for="height"><span class="num">3<span class="vh">.</span></span> How tall is the hedge now?</label>
       <p class="hint" id="height-hint">From the ground to the highest shoot. A good estimate is fine.</p>
       <div class="unit"><input id="height" inputmode="decimal" aria-describedby="height-hint height-feet"> <span aria-hidden="true">metres</span></div>
       <p class="feet" id="height-feet"></p>
       <div class="garden picture-inline" aria-hidden="true">
-        <svg id="height-picture" viewBox="0 0 480 330" focusable="false"></svg>
+        <svg id="height-picture" data-layout="inline" viewBox="0 0 480 274" focusable="false"></svg>
       </div>
       <details>
         <summary>How to measure it from the ground</summary>
@@ -102,7 +104,7 @@
     </div>
 
     <fieldset id="q-direction" class="question" aria-describedby="direction-hint">
-      <legend>4. Stand in the garden and face the hedge. Which way are you looking?</legend>
+      <legend><span class="num">4<span class="vh">.</span></span> Stand in the garden and face the hedge. Which way are you looking?</legend>
       <p class="hint" id="direction-hint">Use the garden that loses light. This may differ from the way your garden "faces".</p>
       <div class="compass">
         <svg class="dial" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle class="ring" r="100"/><g id="needle"><path class="arrow" d="M0-78l24 40H8V0H-8v-38h-16z"/></g><circle class="you" r="15"/></svg>
@@ -124,7 +126,7 @@
     </fieldset>
 
     <div class="question">
-      <label class="q" for="depth">5. How long is the garden, measured away from the hedge?</label>
+      <label class="q" for="depth"><span class="num">5<span class="vh">.</span></span> How long is the garden, measured away from the hedge?</label>
       <p class="hint" id="depth-hint">From the boundary by the hedge to the opposite end. Is it an odd shape, or does the hedge cover only part of the boundary? Use "Add more detail" below.</p>
       <div class="unit"><input id="depth" inputmode="decimal" aria-describedby="depth-hint"> <span aria-hidden="true">metres</span></div>
       <p class="note" id="depth-off" hidden>Not needed. We'll use the garden's area and the hedge's length, which you add below.</p>
@@ -187,8 +189,10 @@
     <p id="stale" class="note" role="status"></p>
   </form>
       <div class="garden picture-side" aria-hidden="true">
-        <svg id="side-picture" viewBox="0 0 480 330" focusable="false"></svg>
-        <p>Heights are to scale. The person is 1.7&nbsp;m tall and the house is 7.5&nbsp;m.</p>
+        <div>
+          <svg id="side-picture" data-layout="side" viewBox="0 0 480 590" focusable="false"></svg>
+          <p>Heights are to scale. The person is 1.7&nbsp;m tall and the house is 7.5&nbsp;m.</p>
+        </div>
       </div>
     </div>
     <section id="result" class="result" aria-labelledby="result-heading" hidden>
@@ -212,12 +216,13 @@
   <section class="wrap band working">
     <div>
       <h2>You can check our working</h2>
+      <p>Some hedges already have a known answer, printed in the government's guide or an official decision. We gave the calculator the same measurements, to see if it agrees.</p>
       <p>We tested the calculator against 60 worked examples: <strong>23 official examples and 37 of our own</strong>. You can run them all again in your browser.</p>
       <a class="button button-quiet" href="how-it-works.html#checks">See the 60 checks</a>
     </div>
     <figure>
       <img src="img/tally.svg" alt="" width="560" height="176">
-      <figcaption>One mark for each check. Black is official, green is ours.</figcaption>
+      <figcaption>One mark for each example we checked. Black is official, green is ours.</figcaption>
     </figure>
   </section>
 
@@ -279,32 +284,52 @@
   </fieldset>
 </template>
 
-<img class="divider fence" src="img/fence.svg" alt="" width="1920" height="172">
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-main">
-      <div>
-        <a class="brand" href="./"><img src="img/logo.svg" alt="" width="40" height="40"> High Hedge Check</a>
-        <p>This is a guide, not legal advice. It uses the government's published method, but it is not an official tool and is not approved by the government or any council. Your council makes the decision. It also looks at things this tool can't, such as privacy and whether the hedge would survive being cut. Check with your council before you act or pay a fee.</p>
+  <div class="fence" aria-hidden="true"><img src="img/cat-and-bird.svg" alt="" width="420" height="170" loading="lazy"></div>
+  <div class="footer-hedge">
+    <div class="wrap">
+      <div class="footer-start">
+        <div>
+          <h2>Start with a quick check, then a friendly chat</h2>
+          <p>Five questions, one answer, and every source shown.</p>
+        </div>
+        <a class="button" href="./#check">Check a hedge</a>
       </div>
-      <nav aria-label="Pages">
-        <h2>Pages</h2>
-        <ul>
-          <li><a href="./">High hedge calculator</a></li>
-          <li><a href="how-it-works.html">How it works and sources</a></li>
-          <li><a href="rules.html">Hedge height rules</a></li>
-        </ul>
-      </nav>
-      <div>
-        <h2>Made by MSKWEB</h2>
-        <ul>
-          <li><a href="https://mskweb.org" target="_blank" rel="noopener">mskweb.org<span class="vh"> (opens in a new tab)</span></a></li>
-          <li><a href="how-it-works.html#contact">Contact, or report a mistake</a></li>
-          <li><a href="how-it-works.html#privacy">Privacy</a>: no cookies, no tracking</li>
-        </ul>
+      <div class="footer-main">
+        <div class="footer-about">
+          <a class="brand" href="./"><img src="img/logo.svg" alt="" width="40" height="40"> High Hedge Check</a>
+          <p>Free, with no sign-up. What you type stays on your device.</p>
+        </div>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="./">High hedge calculator</a></li>
+            <li><a href="how-it-works.html">How it works and sources</a></li>
+            <li><a href="rules.html">Hedge height rules</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Help">
+          <h2>Help</h2>
+          <ul>
+            <li><a href="rules.html#before">Before you complain</a></li>
+            <li><a href="rules.html#cost">What it costs</a></li>
+            <li><a href="rules.html#owner">If it's your hedge</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Made by MSKWEB</h2>
+          <ul>
+            <li><a href="https://mskweb.org" target="_blank" rel="noopener">mskweb.org<span class="vh"> (opens in a new tab)</span></a></li>
+            <li><a href="how-it-works.html#contact">Contact, or report a mistake</a></li>
+            <li><a href="how-it-works.html#privacy">Privacy</a>: no cookies, no tracking</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-small">
+        <p>This is a guide, not legal advice. It uses the government's published method, but it is not an official tool and is not approved by the government or any council. Your council makes the decision. It also looks at things this tool can't, such as privacy and whether the hedge would survive being cut. Check with your council before you act or pay a fee.</p>
+        <p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0<span class="vh"> (opens in a new tab)</span></a>. Based on "<a href="https://www.gov.uk/government/publications/hedge-height-and-light-loss/hedge-height-and-light-loss" target="_blank" rel="noopener">Hedge height and light loss<span class="vh"> (opens in a new tab)</span></a>" (Crown copyright 2004), published on GOV.UK.</p>
       </div>
     </div>
-    <p class="footer-small">Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0<span class="vh"> (opens in a new tab)</span></a>. Based on "<a href="https://www.gov.uk/government/publications/hedge-height-and-light-loss/hedge-height-and-light-loss" target="_blank" rel="noopener">Hedge height and light loss<span class="vh"> (opens in a new tab)</span></a>" (Crown copyright 2004), published on GOV.UK.</p>
   </div>
 </footer>
 <dialog id="menu" class="menu" aria-labelledby="menu-heading">

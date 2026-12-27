@@ -5,7 +5,7 @@
   in data-endpoint on the form in how-it-works.html. To use another service, change
   that address and the connect-src part of the page's Content-Security-Policy.
 */
-(function () {
+Site.ready('#contact', function () {
   'use strict';
 
   var dialog = document.getElementById('contact');
@@ -16,7 +16,8 @@
   var toPrivacy = false;
 
   function show() { if (!dialog.open) dialog.showModal(); }
-  function fromAddress() { if (location.hash === '#contact') show(); }
+  // The form may belong to a page that isn't on the screen now
+  function fromAddress() { if (dialog.isConnected && location.hash === '#contact') show(); }
 
   function clearErrors() {
     form.querySelectorAll('.error').forEach(function (node) { node.remove(); });
@@ -89,4 +90,4 @@
 
   document.getElementById('contact-area').hidden = false;
   fromAddress();
-})();
+});

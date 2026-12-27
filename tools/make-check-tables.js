@@ -33,10 +33,13 @@ for (const [name, official] of [['official', true], ['own', false]]) {
 }
 fs.writeFileSync(file, html);
 
-// One small tile for each check, on page 2
-for (const page of ['how-it-works.html']) {
-  const name = path.join(site, page);
-  const tiles = results.map(r => `<li class="${r.official ? 'official' : 'ours'}" data-check="${r.id}">${r.id}</li>`).join('');
-  fs.writeFileSync(name, fs.readFileSync(name, 'utf8')
-    .replace(/<!-- tiles:start -->[^]*<!-- tiles:end -->/, () => `<!-- tiles:start -->${tiles}<!-- tiles:end -->`));
-}
+// One small tile for each check, on page 2, sorted by where the right answer comes from
+const groups = [
+  ["The government's guide", /^[GX]/], ['Northern Ireland tribunal', /^T/], ['English councils', /^[EB]/], ['Worked out by us', /^C/]
+];
+const tiles = groups.map(([name, ids]) => {
+  const own = results.filter(r => ids.test(r.id));
+  return `<div><h4>${name} <span>${own.length}</span></h4><ul>${own.map(r => `<li data-check="${r.id}">${r.id}</li>`).join('')}</ul></div>`;
+}).join('');
+fs.writeFileSync(file, fs.readFileSync(file, 'utf8')
+  .replace(/<!-- tiles:start -->[^]*<!-- tiles:end -->/, () => `<!-- tiles:start -->${tiles}<!-- tiles:end -->`));
